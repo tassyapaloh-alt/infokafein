@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bahaya Kafein — Kehamilan &amp; Menyusui</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root{
+      /* tombol sesuai gambar + efek tekan */
+      --btn-main:#4a1f0e;
+      --btn-hover:#5a2712;
+      --btn-active:#2f1409;
+      --btn-shadow:rgba(0,0,0,.35);
+    }
+
+    *{ box-sizing:border-box; }
+
+    /* ====== PAKSA TEMA TERANG (menimpa dark theme di styles.css) ====== */
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:#fffaf3 !important;
+      color:#2a140b !important;
+    }
+
+    .wrap{ max-width:1100px; margin:auto; padding:0 18px; }
+
+    .hero{
+      background:transparent !important;
+      padding:22px 0 10px !important;
+    }
+
+    .card{
+      background:#ffffff !important;
+      border:1px solid #ecd6b8 !important;
+      box-shadow: 0 12px 30px rgba(0,0,0,.08) !important;
+      border-radius:16px;
+      transition: transform .22s ease, box-shadow .22s ease;
+      will-change: transform;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.12) !important;
+    }
+
+    .heroCard{ padding:18px; }
+
+    .panel, .callout{
+      background:#f7ead7 !important;
+      border:1px solid #ead3b4 !important;
+      color:#2a140b !important;
+      border-radius:14px;
+      padding:14px;
+      margin-top:12px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .panel:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(0,0,0,.08);
+    }
+
+    h1,h2,h3,p,li{ color:#2a140b !important; }
+    p{ line-height:1.6; margin:0; }
+    .small{ font-size:.9rem; opacity:.92; }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      color:#5a2b12;
+      margin-bottom:10px;
+    }
+    .dot{ width:10px;height:10px;border-radius:999px;background:#5a1f0e; }
+
+    .list{ padding-left:18px; margin:8px 0 0; line-height:1.7; }
+
+    /* ====== NAVBAR (SAMA PERSIS INDEX) ====== */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:#e6c49a !important;
+      border-bottom:1px solid #d2ae7b !important;
+      backdrop-filter:saturate(1.2);
+    }
+
+    .wrap.nav{
+      display:flex;
+      align-items:center;
+      gap:28px;
+      padding:12px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      color:#2a140b !important;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+
+    .health-icon{
+      width:40px; height:40px;
+      min-width:40px; min-height:40px;
+      border-radius:50%;
+      background:linear-gradient(180deg,#6b3a1a,#3b1a0b);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:
+        0 6px 16px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.15);
+      transition: transform .25s ease, box-shadow .25s ease;
+      flex:0 0 auto;
+    }
+
+    .health-icon svg{ width:20px; height:20px; display:block; }
+
+    .brand:hover .health-icon{
+      transform: translateY(-1px) scale(1.02);
+      box-shadow:
+        0 10px 22px rgba(0,0,0,.38),
+        inset 0 1px 0 rgba(255,255,255,.18);
+    }
+
+    .brand-text{ font-size:1.02rem; line-height:1.05; }
+
+    /* NAVLINKS (SAMA INDEX: teks biasa, tanpa pill/underline) */
+    .navlinks{
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      margin-left:auto;
+      justify-content:flex-end;
+      align-items:center;
+    }
+
+    .navlinks a{
+      text-decoration:none !important;
+      color:#2a140b !important;
+      font-size:.85rem !important;
+      font-weight:650 !important;
+      padding:4px 0 !important;
+      opacity:.92;
+      white-space:nowrap;
+      transition: opacity .2s ease, transform .2s ease, color .2s ease;
+    }
+
+    .navlinks a:hover{
+      opacity:1;
+      transform: translateY(-1px);
+      color:#3b1309 !important;
+    }
+
+    .navlinks a::after{ content:none !important; }
+
+    .navlinks a.active{
+      font-weight:900 !important;
+      opacity:1;
+      color:#3b1309 !important;
+    }
+
+    @media (max-width: 980px){
+      .wrap.nav{flex-wrap:wrap; gap:14px;}
+      .navlinks{
+        width:100%;
+        justify-content:center;
+        margin-left:0;
+        gap:14px;
+        padding-bottom:6px;
+      }
+    }
+
+    /* ====== GRID LAYOUT (tanpa bootstrap) ====== */
+    .grid{
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:16px;
+      align-items:start;
+      padding:18px 0 28px;
+    }
+    @media (max-width:980px){
+      .grid{ grid-template-columns:1fr; }
+    }
+
+    .contentCard{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+    }
+
+    /* ====== FOOTER ====== */
+    .footer{
+      border-top:1px solid #ecd6b8;
+      background:#fff6ea;
+      padding:16px 0;
+      font-weight:700;
+      font-size:.86rem;
+      color:#5a2b12;
+    }
+
+    /* =========================================================
+       ✅ ANIMASI (ringan, tidak ubah layout)
+       ========================================================= */
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(12px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+    @keyframes pulse{
+      0%,100%{ transform:scale(1); opacity:1; }
+      50%{ transform:scale(1.25); opacity:.75; }
+    }
+
+    /* dot bergerak halus */
+    .dot{ animation: pulse 1.8s ease-in-out infinite; }
+
+    /* animasi muncul saat scroll */
+    .reveal{ opacity:0; transform: translateY(12px); }
+    .reveal.is-show{ animation: fadeUp .55s ease both; }
+
+    .delay-1{ animation-delay:.04s; }
+    .delay-2{ animation-delay:.10s; }
+    .delay-3{ animation-delay:.16s; }
+    .delay-4{ animation-delay:.22s; }
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal, .reveal.is-show{ opacity:1 !important; transform:none !important; animation:none !important; }
+      .dot{ animation:none !important; }
+      .card:hover, .panel:hover{ transform:none !important; }
+    }
+  </style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+
+    <!-- BRAND + IKON -->
+    <a class="brand" href="index.html" aria-label="Bahaya Kafein">
+      <span class="health-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="10" y="4" width="4" height="16" rx="2" fill="#ffffff"/>
+          <rect x="4" y="10" width="16" height="4" rx="2" fill="#ffffff"/>
+        </svg>
+      </span>
+      <span class="brand-text">Bahaya<br>Kafein</span>
+    </a>
+
+    <!-- NAV (SAMA INDEX) -->
+    <nav class="navlinks" aria-label="Navigasi">
+      <a href="index.html">Beranda</a>
+      <a href="apa-itu-kafein.html">Apa itu</a>
+      <a href="sumber-kafein.html">Sumber</a>
+      <a href="bahaya-utama.html">Bahaya</a>
+      <a href="efek-jantung.html">Jantung</a>
+      <a href="tidur-kecemasan.html">Tidur</a>
+      <a href="pencernaan.html">Pencernaan</a>
+      <a class="active" href="kehamilan-menyusui.html">Kehamilan</a>
+      <a href="remaja-anak.html">Remaja</a>
+      <a href="interaksi-obat.html">Interaksi</a>
+      <a href="ketergantungan.html">Ketergantungan</a>
+      <a href="overdosis-darurat.html">Darurat</a>
+    </nav>
+
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="card heroCard reveal delay-1">
+      <div class="kicker"><span class="dot"></span> Kelompok khusus</div>
+      <h1>Kehamilan &amp; Menyusui: Kenapa Harus Lebih Hati-hati?</h1>
+      <p>Selama hamil, metabolisme kafein bisa lebih lambat. Pada menyusui, sebagian kafein bisa masuk ASI.</p>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="grid">
+
+    <article class="card contentCard reveal delay-2">
+      <h2>Hal yang perlu diperhatikan</h2>
+
+      <div class="panel">
+        <ul class="list">
+          <li>Batasi konsumsi sesuai anjuran tenaga kesehatan.</li>
+          <li>Perhatikan sumber “kafein tersembunyi” (teh, cokelat, soda, suplemen).</li>
+          <li>Jika bayi tampak rewel/sulit tidur setelah ibu konsumsi kafein, evaluasi jumlah &amp; waktu.</li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <b>Praktis:</b> pilih minuman non-kafein atau decaf, dan fokus pada tidur + hidrasi.
+      </div>
+    </article>
+
+    <aside class="card contentCard reveal delay-3">
+      <h2>Catatan penting</h2>
+      <div class="panel">
+        <p class="small">
+          Jika kamu sedang hamil/menyusui dan punya pertanyaan batas aman yang spesifik,
+          sebaiknya konsultasi bidan/dokter.
+        </p>
+      </div>
+    </aside>
+
+  </section>
+</main>
+
+<footer class="footer reveal delay-4">
+  <div class="wrap">© 2026 • Bahaya Kafein</div>
+</footer>
+
+<script>
+  // ✅ Animasi muncul saat elemen masuk viewport (scroll reveal)
+  (function(){
+    const els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window) || els.length === 0){
+      els.forEach(el => el.classList.add('is-show'));
+      return;
+    }
+
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-show');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    els.forEach(el => io.observe(el));
+  })();
+</script>
+
+</body>
+</html>
